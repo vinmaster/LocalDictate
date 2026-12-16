@@ -1,0 +1,37 @@
+# LocalDictate configuration
+# Precedence: CLI arguments -> --config PATH -> OS default path -> generated default.
+# Linux/macOS default: ~/.config/localdictate/config.toml
+# Windows default:     %APPDATA%\LocalDictate\config.toml
+
+[general]
+log_level = "INFO"                 # DEBUG, INFO, WARNING, ERROR
+audio_feedback = true              # Play subtle start/stop chime
+
+[hotkey]
+combination = "<ctrl>+<shift>+<space>"
+mode = "toggle"                    # "toggle" or "hold"
+cancel_key = "<esc>"
+
+[audio]
+device_index = null                # null = system default input device
+sample_rate = 16000
+max_recording_seconds = 120
+silence_rms_threshold = 0.008      # Minimum audio energy required to transcribe
+auto_stop_silence_seconds = 0.0    # >0 automatically stops recording after N seconds of silence
+
+[transcription]
+model_dir = "~/.local/share/localdictate/models"
+model_size = "base.en"             # tiny, base, small, medium, large-v3-turbo
+device = "auto"                    # auto, cpu, cuda
+compute_type = "int8"              # int8, float16, float32
+language = "en"                    # ISO-639-1 code or "auto"
+beam_size = 5
+vad_filter = true                  # Strip non-speech segments via Silero VAD
+append_trailing_space = true
+
+[injection]
+backend = "auto"                   # "auto", "win32_unicode", "macos_quartz", "pynput", "wtype", "ydotool"
+char_delay_ms = 2.0                # Pacing between synthetic events/chunks to prevent dropped chars in Electron apps
+chunk_size = 16                    # Characters per batch (used by macOS Quartz & Win32 SendInput batching)
+modifier_release_timeout_ms = 500  # Wait for physical hotkey modifiers to clear before typing
+sanitize_newlines = true           # Replace \n with space to prevent accidental Enter/Submit in chat apps

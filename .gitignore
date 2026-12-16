@@ -1,0 +1,40 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments and workspace metadata
+.venv/
+venv/
+env/
+.freebuff/
+
+# Packaging and build output
+build/
+dist/
+*.egg-info/
+*.whl
+
+# Test, type-check, and lint caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local model caches and recordings
+models/
+*.wav
+*.mp3
+*.m4a
+
+# Local configuration and secrets
+config.toml
+.env
+
+# Editor and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
